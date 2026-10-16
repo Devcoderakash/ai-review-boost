@@ -12,16 +12,31 @@ interface FeedbackFormProps {
 }
 
 const issueChips = [
-  { key: "productQualityIssue" as const, label: "Product Quality", icon: Package, desc: "Furniture quality or finish" },
-  { key: "deliveryIssue" as const, label: "Delivery Issue", icon: Truck, desc: "Late or damaged delivery" },
-  { key: "staffBehaviorIssue" as const, label: "Staff Behavior", icon: UserX, desc: "Service or attitude" },
+  {
+    key: "productQualityIssue" as const,
+    label: "Product Quality",
+    icon: Package,
+    desc: "Furniture quality or finish",
+  },
+  {
+    key: "deliveryIssue" as const,
+    label: "Delivery Issue",
+    icon: Truck,
+    desc: "Late or damaged delivery",
+  },
+  {
+    key: "staffBehaviorIssue" as const,
+    label: "Staff Behavior",
+    icon: UserX,
+    desc: "Service or attitude",
+  },
 ];
 
 export function FeedbackForm({ onSubmitSuccess }: FeedbackFormProps) {
   const { feedback, setFeedback } = useReviewStore();
   const [loading, setLoading] = useState(false);
 
-  const handleToggle = (key: typeof issueChips[number]["key"]) => {
+  const handleToggle = (key: (typeof issueChips)[number]["key"]) => {
     setFeedback({ [key]: !feedback[key] });
   };
 
@@ -71,18 +86,26 @@ export function FeedbackForm({ onSubmitSuccess }: FeedbackFormProps) {
                       : "border-border bg-card text-muted-foreground hover:border-[color:var(--brand)]/40 hover:text-foreground"
                   }`}
                 >
-                  <span className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl transition-colors ${
-                    active ? "bg-[color:var(--brand)] text-white" : "bg-muted text-muted-foreground"
-                  }`}>
+                  <span
+                    className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl transition-colors ${
+                      active
+                        ? "bg-[color:var(--brand)] text-white"
+                        : "bg-muted text-muted-foreground"
+                    }`}
+                  >
                     <Icon className="h-4 w-4" />
                   </span>
                   <span className="flex-1 min-w-0">
                     <span className="block text-sm font-semibold">{label}</span>
                     <span className="block text-xs text-muted-foreground mt-0.5">{desc}</span>
                   </span>
-                  <span className={`h-4 w-4 rounded-full border-2 flex-shrink-0 transition-colors ${
-                    active ? "border-[color:var(--brand)] bg-[color:var(--brand)]" : "border-border"
-                  }`} />
+                  <span
+                    className={`h-4 w-4 rounded-full border-2 flex-shrink-0 transition-colors ${
+                      active
+                        ? "border-[color:var(--brand)] bg-[color:var(--brand)]"
+                        : "border-border"
+                    }`}
+                  />
                 </motion.button>
               );
             })}
@@ -91,7 +114,10 @@ export function FeedbackForm({ onSubmitSuccess }: FeedbackFormProps) {
 
         {/* Comment field */}
         <div className="space-y-1.5">
-          <label htmlFor="fb-comment" className="text-sm font-semibold tracking-tight text-foreground flex items-center gap-1.5">
+          <label
+            htmlFor="fb-comment"
+            className="text-sm font-semibold tracking-tight text-foreground flex items-center gap-1.5"
+          >
             Tell us what went wrong <span className="text-destructive">*</span>
           </label>
           <Textarea
@@ -107,7 +133,10 @@ export function FeedbackForm({ onSubmitSuccess }: FeedbackFormProps) {
 
         {/* Suggestions field */}
         <div className="space-y-1.5">
-          <label htmlFor="fb-suggestions" className="text-sm font-semibold tracking-tight text-foreground flex items-center gap-1.5">
+          <label
+            htmlFor="fb-suggestions"
+            className="text-sm font-semibold tracking-tight text-foreground flex items-center gap-1.5"
+          >
             <Lightbulb className="h-3.5 w-3.5 text-warning" /> Suggestions for improvement
           </label>
           <Textarea
@@ -122,7 +151,10 @@ export function FeedbackForm({ onSubmitSuccess }: FeedbackFormProps) {
 
         {/* Contact info field */}
         <div className="space-y-1.5">
-          <label htmlFor="fb-contact" className="text-sm font-semibold tracking-tight text-foreground">
+          <label
+            htmlFor="fb-contact"
+            className="text-sm font-semibold tracking-tight text-foreground"
+          >
             Email or Phone <span className="text-muted-foreground font-normal">(Optional)</span>
           </label>
           <Input

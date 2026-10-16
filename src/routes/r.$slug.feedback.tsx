@@ -40,19 +40,20 @@ function FeedbackScreen() {
       {/* Title & Introduction */}
       <div className="my-6 space-y-4 flex-1 flex flex-col">
         <div>
-          <motion.div 
+          <motion.div
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             className="inline-flex items-center gap-1.5 rounded-full bg-warning/10 px-3 py-1 text-xs font-semibold text-warning shadow-soft"
           >
             <span>Feedback Flow</span>
           </motion.div>
-          
+
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-foreground">
             We're sorry your experience wasn't great
           </h2>
           <p className="mt-1.5 text-xs text-muted-foreground">
-            Your response will be shared privately with {businessName}'s management to help us improve.
+            Your response will be shared privately with {businessName}'s management to help us
+            improve.
           </p>
         </div>
 

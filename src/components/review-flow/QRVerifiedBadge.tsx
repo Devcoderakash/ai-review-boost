@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export function QRVerifiedBadge() {
   return (
-    <motion.div 
+    <motion.div
       initial={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 0.1, type: "spring", stiffness: 120 }}

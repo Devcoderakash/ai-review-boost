@@ -16,7 +16,7 @@ export const Route = createFileRoute("/r/$slug/ai-review")({
 function AIReviewScreen() {
   const { slug } = Route.useParams();
   const navigate = useNavigate();
-  
+
   const {
     rating,
     reviews,
@@ -40,7 +40,7 @@ function AIReviewScreen() {
       navigate({ to: "/r/$slug/rating", params: { slug } });
       return;
     }
-    
+
     generateMockReviews(businessName, rating);
   }, [slug, rating, generateMockReviews, businessName, navigate]);
 
@@ -68,9 +68,10 @@ function AIReviewScreen() {
     });
 
     // Simulate opening Google Reviews link
-    const googleReviewUrl = slug === "aakash-furniture" 
-      ? "https://search.google.com/local/writereview?placeid=ChIJo0Qq7Yt0DDkR3hI9m7f0Z0Y"
-      : `https://www.google.com/search?q=${encodeURIComponent(businessName)}+reviews`;
+    const googleReviewUrl =
+      slug === "aakash-furniture"
+        ? "https://search.google.com/local/writereview?placeid=ChIJo0Qq7Yt0DDkR3hI9m7f0Z0Y"
+        : `https://www.google.com/search?q=${encodeURIComponent(businessName)}+reviews`;
 
     window.open(googleReviewUrl, "_blank");
 
@@ -106,7 +107,7 @@ function AIReviewScreen() {
       {/* Main card list */}
       <div className="flex-1 my-6 space-y-4">
         <div>
-          <motion.div 
+          <motion.div
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--brand)]/10 px-3 py-1 text-xs font-semibold text-[color:var(--brand)] shadow-soft"
@@ -142,7 +143,7 @@ function AIReviewScreen() {
         <Button
           size="lg"
           onClick={handlePostOnGoogle}
-          className="w-full h-14 text-base font-semibold bg-gradient-brand text-white shadow-glow flex items-center justify-center gap-2 rounded-2xl hover:opacity-95 transition"
+          className="w-full h-14 text-base font-semibold bg-gradient-brand text-white shadow-soft flex items-center justify-center gap-2 rounded-2xl hover:opacity-95 transition"
         >
           Post Review on Google
           <ArrowRight className="h-5 w-5" />

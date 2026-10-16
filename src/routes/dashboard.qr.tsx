@@ -5,9 +5,20 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
-  Download, Plus, MoreHorizontal, Copy, Check,
-  Sparkles, Image, X, QrCode, TrendingUp, Star, Sofa,
-  ExternalLink, RefreshCw
+  Download,
+  Plus,
+  MoreHorizontal,
+  Copy,
+  Check,
+  Sparkles,
+  Image,
+  X,
+  QrCode,
+  TrendingUp,
+  Star,
+  Sofa,
+  ExternalLink,
+  RefreshCw,
 } from "lucide-react";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
@@ -179,7 +190,11 @@ function QRPage() {
 
   const logoOptions: { mode: LogoMode; label: string; icon: React.ReactNode }[] = [
     { mode: "none", label: "None", icon: <X className="h-3.5 w-3.5" /> },
-    { mode: "sparkle", label: "AF Badge", icon: <span className="text-xs font-bold font-serif">AF</span> },
+    {
+      mode: "sparkle",
+      label: "AF Badge",
+      icon: <span className="text-xs font-bold font-serif">AF</span>,
+    },
     { mode: "custom", label: "Custom", icon: <Image className="h-3.5 w-3.5" /> },
   ];
 
@@ -189,15 +204,19 @@ function QRPage() {
       <div className="flex items-end justify-between flex-wrap gap-3">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-brand text-white text-xs font-bold font-serif shadow-soft">AF</span>
-            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Aakash Furniture · Bhopal</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-brand text-white text-xs font-bold font-serif shadow-soft">
+              AF
+            </span>
+            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">
+              Aakash Furniture · Bhopal
+            </span>
           </div>
           <h1 className="text-3xl font-semibold tracking-tight">QR Codes</h1>
           <p className="text-sm text-muted-foreground mt-0.5">
             Generate and customize branded QR codes for your furniture showroom.
           </p>
         </div>
-        <Button className="bg-gradient-brand text-white rounded-2xl shadow-glow hover:opacity-90 transition h-10 px-5 gap-2">
+        <Button className="bg-gradient-brand text-white rounded-xl shadow-soft hover:opacity-90 transition h-10 px-5 gap-2 font-medium">
           <Plus className="h-4 w-4" /> New Campaign
         </Button>
       </div>
@@ -205,24 +224,21 @@ function QRPage() {
       {/* Quick Stats */}
       <div className="grid gap-4 md:grid-cols-3">
         {qrStats.map((s, i) => (
-          <motion.div
+          <div
             key={s.label}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.06 }}
-            className="rounded-2xl border bg-card p-5 shadow-soft hover:shadow-glow transition-shadow"
+            className="rounded-2xl border bg-card p-5 shadow-soft transition-colors hover:border-[color:var(--brand)]/30"
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-brand text-white">
-                <s.icon className="h-4 w-4" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-muted text-foreground">
+                <s.icon className="h-4 w-4 text-[color:var(--brand)]" />
               </span>
               <span className="text-xs font-semibold text-success bg-success/10 px-2 py-0.5 rounded-full">
                 {s.trend}
               </span>
             </div>
-            <div className="text-2xl font-semibold tracking-tight">{s.value}</div>
-            <div className="text-xs text-muted-foreground mt-0.5">{s.label}</div>
-          </motion.div>
+            <div className="text-2xl font-bold tracking-tight text-foreground">{s.value}</div>
+            <div className="text-xs text-muted-foreground mt-0.5 font-medium">{s.label}</div>
+          </div>
         ))}
       </div>
 
@@ -236,8 +252,16 @@ function QRPage() {
           className="lg:col-span-2 rounded-2xl border bg-card p-6 shadow-soft flex flex-col items-center gap-5"
         >
           {/* Store Showroom Illustration */}
-          <div className="w-full rounded-2xl bg-gradient-to-b from-[oklch(0.96_0.018_75)] to-[oklch(0.93_0.02_75)] border border-border/50 p-4 flex items-center justify-center overflow-hidden relative" style={{ height: 120 }}>
-            <svg viewBox="0 0 240 100" className="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <div
+            className="w-full rounded-2xl bg-gradient-to-b from-[oklch(0.96_0.018_75)] to-[oklch(0.93_0.02_75)] border border-border/50 p-4 flex items-center justify-center overflow-hidden relative"
+            style={{ height: 120 }}
+          >
+            <svg
+              viewBox="0 0 240 100"
+              className="w-full h-full"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
               <rect width="240" height="100" fill="oklch(0.96 0.018 75)" />
               {/* floor */}
               <line x1="0" y1="82" x2="240" y2="82" stroke="var(--border)" strokeWidth="1" />
@@ -246,21 +270,70 @@ function QRPage() {
               <rect x="60" y="44" width="120" height="16" rx="5" fill="var(--brand)" />
               <rect x="62" y="48" width="32" height="12" rx="3" fill="var(--brand-3)" />
               <rect x="100" y="50" width="32" height="10" rx="3" fill="var(--brand-2)" />
-              <line x1="65" y1="76" x2="62" y2="82" stroke="var(--foreground)" strokeWidth="2.5" strokeLinecap="round" />
-              <line x1="175" y1="76" x2="178" y2="82" stroke="var(--foreground)" strokeWidth="2.5" strokeLinecap="round" />
+              <line
+                x1="65"
+                y1="76"
+                x2="62"
+                y2="82"
+                stroke="var(--foreground)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <line
+                x1="175"
+                y1="76"
+                x2="178"
+                y2="82"
+                stroke="var(--foreground)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
               {/* Floor lamp */}
               <line x1="38" y1="82" x2="38" y2="30" stroke="var(--foreground)" strokeWidth="1.5" />
               <path d="M38 30 L52 30 L52 36" stroke="var(--foreground)" strokeWidth="1.5" />
-              <path d="M46 36 L58 36 L62 46 L42 46 Z" fill="var(--brand-2)" stroke="var(--foreground)" strokeWidth="1" />
+              <path
+                d="M46 36 L58 36 L62 46 L42 46 Z"
+                fill="var(--brand-2)"
+                stroke="var(--foreground)"
+                strokeWidth="1"
+              />
               {/* Small table */}
               <rect x="192" y="68" width="32" height="4" rx="2" fill="var(--brand)" />
-              <line x1="196" y1="72" x2="194" y2="82" stroke="var(--foreground)" strokeWidth="2" strokeLinecap="round" />
-              <line x1="220" y1="72" x2="222" y2="82" stroke="var(--foreground)" strokeWidth="2" strokeLinecap="round" />
+              <line
+                x1="196"
+                y1="72"
+                x2="194"
+                y2="82"
+                stroke="var(--foreground)"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <line
+                x1="220"
+                y1="72"
+                x2="222"
+                y2="82"
+                stroke="var(--foreground)"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
               {/* Plant */}
               <path d="M208 68 L206 60 H210 L208 68 Z" fill="var(--brand)" />
-              <path d="M208 60 C205 54 201 56 201 56 C206 51 208 56 208 56 C211 48 215 52 215 52 Z" fill="var(--success)" />
+              <path
+                d="M208 60 C205 54 201 56 201 56 C206 51 208 56 208 56 C211 48 215 52 215 52 Z"
+                fill="var(--success)"
+              />
               {/* Window/light effect */}
-              <rect x="160" y="20" width="40" height="30" rx="3" fill="oklch(0.98 0.01 75)" stroke="var(--border)" strokeWidth="1" />
+              <rect
+                x="160"
+                y="20"
+                width="40"
+                height="30"
+                rx="3"
+                fill="oklch(0.98 0.01 75)"
+                stroke="var(--border)"
+                strokeWidth="1"
+              />
               <line x1="180" y1="20" x2="180" y2="50" stroke="var(--border)" strokeWidth="0.5" />
               <line x1="160" y1="35" x2="200" y2="35" stroke="var(--border)" strokeWidth="0.5" />
             </svg>
@@ -270,7 +343,9 @@ function QRPage() {
           </div>
 
           {/* QR Canvas */}
-          <div className={`rounded-2xl bg-white p-4 shadow-soft border border-border/50 transition-opacity duration-300 ${isRendering ? "opacity-60" : "opacity-100"}`}>
+          <div
+            className={`rounded-2xl bg-white p-4 shadow-soft border border-border/50 transition-opacity duration-300 ${isRendering ? "opacity-60" : "opacity-100"}`}
+          >
             <canvas ref={canvasRef} className="rounded-xl" />
             {isRendering && (
               <div className="absolute inset-0 flex items-center justify-center">
@@ -319,7 +394,9 @@ function QRPage() {
         >
           <div>
             <h3 className="font-semibold text-base">Customize QR Code</h3>
-            <p className="text-xs text-muted-foreground mt-0.5">Real-time preview updates as you edit.</p>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              Real-time preview updates as you edit.
+            </p>
           </div>
 
           {/* Destination URL */}
@@ -417,13 +494,21 @@ function QRPage() {
 
             {logoMode === "custom" && customLogoSrc && (
               <div className="flex items-center gap-3 mt-2 rounded-2xl border bg-muted/30 p-2.5">
-                <img src={customLogoSrc} alt="Logo preview" className="h-9 w-9 rounded-lg object-cover border" />
+                <img
+                  src={customLogoSrc}
+                  alt="Logo preview"
+                  className="h-9 w-9 rounded-lg object-cover border"
+                />
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-medium">Custom logo applied</p>
                   <p className="text-xs text-muted-foreground">Centered inside QR</p>
                 </div>
                 <button
-                  onClick={() => { setLogoMode("none"); setCustomLogoSrc(null); setCustomLogoImg(null); }}
+                  onClick={() => {
+                    setLogoMode("none");
+                    setCustomLogoSrc(null);
+                    setCustomLogoImg(null);
+                  }}
                   className="text-muted-foreground hover:text-destructive transition"
                 >
                   <X className="h-4 w-4" />
@@ -450,13 +535,13 @@ function QRPage() {
               ].map((p) => (
                 <button
                   key={p.label}
-                  onClick={() => { setColor(p.fg); setBg(p.bg); }}
+                  onClick={() => {
+                    setColor(p.fg);
+                    setBg(p.bg);
+                  }}
                   className="flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition"
                 >
-                  <span
-                    className="h-3 w-3 rounded-full border"
-                    style={{ background: p.fg }}
-                  />
+                  <span className="h-3 w-3 rounded-full border" style={{ background: p.fg }} />
                   {p.label}
                 </button>
               ))}
@@ -475,7 +560,9 @@ function QRPage() {
         <div className="px-6 py-4 border-b flex items-center justify-between">
           <div>
             <h3 className="font-semibold">Active Campaigns</h3>
-            <p className="text-xs text-muted-foreground mt-0.5">QR code placements across Aakash Furniture showroom</p>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              QR code placements across Aakash Furniture showroom
+            </p>
           </div>
           <span className="text-xs font-medium text-muted-foreground bg-muted/40 rounded-full px-3 py-1">
             {campaigns.length} campaigns
@@ -545,7 +632,8 @@ function QRPage() {
         {/* Footer */}
         <div className="px-6 py-3 border-t bg-muted/10 flex items-center justify-between">
           <p className="text-xs text-muted-foreground">
-            Total: <span className="font-semibold text-foreground">3,192</span> scans · <span className="font-semibold text-foreground">914</span> reviews
+            Total: <span className="font-semibold text-foreground">3,192</span> scans ·{" "}
+            <span className="font-semibold text-foreground">914</span> reviews
           </p>
           <a
             href="/r/aakash-furniture"

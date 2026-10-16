@@ -53,7 +53,9 @@ function SubscriptionPage() {
             </span>
           </div>
           <h1 className="text-3xl font-semibold tracking-tight">Subscription</h1>
-          <p className="text-sm text-muted-foreground">Manage your showroom's growth plan and billing.</p>
+          <p className="text-sm text-muted-foreground">
+            Manage your showroom's growth plan and billing.
+          </p>
         </div>
       </div>
 
@@ -83,7 +85,7 @@ function SubscriptionPage() {
           <Button variant="outline" className="rounded-xl h-10 px-5 text-sm gap-2">
             <CreditCard className="h-4 w-4" /> Manage payment
           </Button>
-          <Button className="bg-gradient-brand text-white px-5 rounded-xl h-10 text-sm shadow-glow hover:opacity-95 transition">
+          <Button className="bg-gradient-brand text-white px-5 rounded-xl h-10 text-sm shadow-soft hover:opacity-95 transition">
             View GST Invoices
           </Button>
         </div>
@@ -92,28 +94,27 @@ function SubscriptionPage() {
       {/* Plan Comparison Grid */}
       <div className="grid gap-6 md:grid-cols-3">
         {plans.map((p, i) => (
-          <motion.div
+          <div
             key={p.name}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.05 }}
-            className={`relative rounded-3xl border p-6 shadow-soft flex flex-col justify-between ${
-              p.featured ? "bg-card border-[color:var(--brand)]/40 shadow-glow" : "bg-card"
+            className={`relative rounded-2xl border p-6 shadow-soft flex flex-col justify-between ${
+              p.featured
+                ? "bg-card border-[color:var(--brand)]/50 ring-1 ring-[color:var(--brand)]/20"
+                : "bg-card"
             }`}
           >
             {p.current && (
-              <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-brand px-3.5 py-1 text-[10px] font-semibold text-white shadow-soft">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-brand px-3 py-0.5 text-[10px] font-semibold text-white shadow-soft">
                 Current active plan
               </span>
             )}
-            
+
             <div className="space-y-4">
-              <h3 className="font-bold text-lg text-foreground">{p.name}</h3>
-              <div className="text-3xl font-semibold tracking-tight text-foreground flex items-baseline">
+              <h3 className="font-bold text-base text-foreground">{p.name}</h3>
+              <div className="text-3xl font-bold tracking-tight text-foreground flex items-baseline">
                 {p.price}
                 <span className="text-xs text-muted-foreground font-normal ml-1">/mo</span>
               </div>
-              
+
               <ul className="space-y-2.5 text-xs text-muted-foreground pt-2">
                 {p.features.map((f) => (
                   <li key={f} className="flex items-start gap-2.5 leading-relaxed">
@@ -128,17 +129,17 @@ function SubscriptionPage() {
 
             <Button
               className={`w-full mt-8 rounded-xl h-11 text-xs font-semibold ${
-                p.featured && !p.current ? "bg-gradient-brand text-white shadow-glow" : ""
+                p.featured && !p.current ? "bg-gradient-brand text-white shadow-soft" : ""
               }`}
               variant={p.featured && !p.current ? "default" : "outline"}
               disabled={p.current}
             >
               {p.current ? "Currently Active" : "Upgrade Plan"}
             </Button>
-          </motion.div>
+          </div>
         ))}
       </div>
-      
+
       <p className="text-[10px] text-muted-foreground text-center pt-2 leading-relaxed">
         🔒 Payments secured by Stripe & Razorpay. Local 18% GST invoices available on checkout.
       </p>

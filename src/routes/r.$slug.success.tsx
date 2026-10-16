@@ -46,9 +46,10 @@ function SuccessScreen() {
   };
 
   const handleOpenGoogle = () => {
-    const googleReviewUrl = slug === "aakash-furniture"
-      ? "https://search.google.com/local/writereview?placeid=ChIJo0Qq7Yt0DDkR3hI9m7f0Z0Y"
-      : `https://www.google.com/search?q=${encodeURIComponent(businessName)}+reviews`;
+    const googleReviewUrl =
+      slug === "aakash-furniture"
+        ? "https://search.google.com/local/writereview?placeid=ChIJo0Qq7Yt0DDkR3hI9m7f0Z0Y"
+        : `https://www.google.com/search?q=${encodeURIComponent(businessName)}+reviews`;
     window.open(googleReviewUrl, "_blank");
   };
 
@@ -69,7 +70,7 @@ function SuccessScreen() {
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: "spring", stiffness: 180, damping: 15, delay: 0.1 }}
-          className="h-20 w-20 rounded-[28px] bg-gradient-brand flex items-center justify-center text-white shadow-glow mb-6"
+          className="h-20 w-20 rounded-[24px] bg-gradient-brand flex items-center justify-center text-white shadow-soft mb-6"
         >
           <Check className="h-10 w-10 stroke-[3px]" />
         </motion.div>
@@ -81,7 +82,7 @@ function SuccessScreen() {
           transition={{ delay: 0.25 }}
           className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground"
         >
-          {isPositive ? "Your review is ready ✨" : "Thank you! 💜"}
+          {isPositive ? "Your review is ready" : "Thank you for your feedback"}
         </motion.h2>
 
         {/* Dynamic Description */}
@@ -92,8 +93,8 @@ function SuccessScreen() {
           className="mt-3 text-sm text-muted-foreground leading-relaxed"
         >
           {isPositive
-            ? `We've copied your review draft. If the Google Reviews screen didn't open automatically, use the buttons below.`
-            : `Your feedback has been delivered securely to ${businessName}'s ownership. We value your honesty and input.`}
+            ? `We've copied your review draft to your clipboard. If Google Reviews didn't open automatically, tap below.`
+            : `Your feedback has been delivered securely to ${businessName}'s management. We value your honesty.`}
         </motion.p>
 
         {/* Selected Review Preview box (if positive) */}
@@ -127,11 +128,11 @@ function SuccessScreen() {
           <>
             <Button
               onClick={handleOpenGoogle}
-              className="w-full h-14 bg-gradient-brand text-white font-semibold text-base shadow-glow flex items-center justify-center gap-2 rounded-2xl hover:opacity-95 transition"
+              className="w-full h-14 bg-gradient-brand text-white font-semibold text-base shadow-soft flex items-center justify-center gap-2 rounded-2xl hover:opacity-95 transition"
             >
-              <ExternalLink className="h-5 w-5" /> Post to Google
+              <ExternalLink className="h-5 w-5" /> Open Google Reviews
             </Button>
-            
+
             <Button
               variant="outline"
               onClick={handleCopyReview}

@@ -100,9 +100,9 @@ export function ReviewCard({
     <motion.div
       whileTap={!editing ? { scale: 0.98 } : undefined}
       onClick={!editing ? onSelect : undefined}
-      className={`rounded-2xl border bg-card p-4 shadow-soft cursor-pointer transition-all duration-300 relative overflow-hidden ${
+      className={`rounded-2xl border bg-card p-4 shadow-soft cursor-pointer transition-all duration-200 relative overflow-hidden ${
         selected && !editing
-          ? "border-[color:var(--brand)] shadow-glow ring-1 ring-[color:var(--brand)]/20"
+          ? "border-[color:var(--brand)] ring-2 ring-[color:var(--brand)]/25 bg-[color:var(--brand)]/2"
           : "border-border hover:border-border/80"
       }`}
     >
@@ -168,9 +168,7 @@ export function ReviewCard({
               <span className="absolute -top-1 -left-1 text-[color:var(--brand)]/10 font-serif text-3xl pointer-events-none select-none">
                 “
               </span>
-              <p className="text-sm text-foreground leading-relaxed pl-3 font-medium">
-                {text}
-              </p>
+              <p className="text-sm text-foreground leading-relaxed pl-3 font-medium">{text}</p>
             </div>
 
             {/* Bottom metadata and action buttons */}

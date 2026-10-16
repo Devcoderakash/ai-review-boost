@@ -21,7 +21,7 @@ function RatingScreen() {
 
   const handleRatingChange = (newRating: number) => {
     setRating(newRating);
-    
+
     // Smooth delay to appreciate star selection animation and reactions
     setTimeout(() => {
       if (newRating >= 3) {
@@ -56,7 +56,7 @@ function RatingScreen() {
         >
           {businessName}
         </motion.span>
-        
+
         <motion.h2
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}

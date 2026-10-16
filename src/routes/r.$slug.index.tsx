@@ -10,13 +10,15 @@ export const Route = createFileRoute("/r/$slug/")({
 
 function WelcomeScreen() {
   const { slug } = Route.useParams();
-  
+
   // Custom business configuration fallback for Aakash Furniture
   const isAakash = slug === "aakash-furniture";
-  const businessName = isAakash ? "Aakash Furniture" : slug
-    .split("-")
-    .map((s) => s[0].toUpperCase() + s.slice(1))
-    .join(" ");
+  const businessName = isAakash
+    ? "Aakash Furniture"
+    : slug
+        .split("-")
+        .map((s) => s[0].toUpperCase() + s.slice(1))
+        .join(" ");
 
   return (
     <div className="flex-1 flex flex-col justify-between py-4">
@@ -27,13 +29,12 @@ function WelcomeScreen() {
 
       {/* Main Content card */}
       <div className="flex-1 flex flex-col items-center justify-center text-center px-4 my-6">
-        
         {/* Business Monogram Logo - Elegant Gold & Walnut block */}
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: "spring", stiffness: 150, damping: 12, delay: 0.15 }}
-          className="h-20 w-20 sm:h-22 sm:w-22 rounded-2xl bg-gradient-brand flex flex-col items-center justify-center text-white shadow-glow mb-4 border border-[color:var(--brand-3)]/30 relative overflow-hidden group"
+          className="h-20 w-20 sm:h-22 sm:w-22 rounded-2xl bg-gradient-brand flex flex-col items-center justify-center text-white shadow-soft mb-4 border border-[color:var(--brand-3)]/30 relative overflow-hidden group"
         >
           {/* Subtle gold inner accent */}
           <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-[color:var(--brand-2)]/10 to-transparent pointer-events-none" />
@@ -76,28 +77,85 @@ function WelcomeScreen() {
             {/* Showroom Background Ambient Light */}
             <circle cx="100" cy="50" r="45" fill="oklch(0.72 0.12 75 / 0.12)" filter="blur(8px)" />
             <line x1="10" y1="130" x2="190" y2="130" stroke="var(--border)" strokeWidth="1" />
-            
+
             {/* Standing Designer Floor Lamp */}
             <path d="M45 130 L45 50" stroke="var(--foreground)" strokeWidth="1.5" />
             <path d="M45 50 L58 50" stroke="var(--foreground)" strokeWidth="1.5" />
             <path d="M58 50 L58 58" stroke="var(--foreground)" strokeWidth="1" />
-            <path d="M52 58 L64 58 L68 70 L48 70 Z" fill="var(--brand-2)" stroke="var(--foreground)" strokeWidth="1" />
-            
+            <path
+              d="M52 58 L64 58 L68 70 L48 70 Z"
+              fill="var(--brand-2)"
+              stroke="var(--foreground)"
+              strokeWidth="1"
+            />
+
             {/* Elegant Mid-Century Modern Sofa */}
             {/* Sofa Base Cushion */}
-            <rect x="70" y="102" width="95" height="14" rx="4" fill="var(--brand)" stroke="var(--foreground)" strokeWidth="1.5" />
+            <rect
+              x="70"
+              y="102"
+              width="95"
+              height="14"
+              rx="4"
+              fill="var(--brand)"
+              stroke="var(--foreground)"
+              strokeWidth="1.5"
+            />
             {/* Sofa Back Support */}
-            <rect x="75" y="80" width="85" height="22" rx="4" fill="var(--brand)" stroke="var(--foreground)" strokeWidth="1.5" />
+            <rect
+              x="75"
+              y="80"
+              width="85"
+              height="22"
+              rx="4"
+              fill="var(--brand)"
+              stroke="var(--foreground)"
+              strokeWidth="1.5"
+            />
             {/* Modern Accent Cushions */}
-            <path d="M82 86 H98 V102 H82 Z" fill="var(--brand-3)" stroke="var(--foreground)" strokeWidth="1" />
-            <path d="M102 89 H118 V102 H102 Z" fill="var(--brand-2)" stroke="var(--foreground)" strokeWidth="1" />
+            <path
+              d="M82 86 H98 V102 H82 Z"
+              fill="var(--brand-3)"
+              stroke="var(--foreground)"
+              strokeWidth="1"
+            />
+            <path
+              d="M102 89 H118 V102 H102 Z"
+              fill="var(--brand-2)"
+              stroke="var(--foreground)"
+              strokeWidth="1"
+            />
             {/* Sofa Wooden/Oak Legs */}
-            <line x1="78" y1="116" x2="74" y2="129" stroke="var(--foreground)" strokeWidth="2.5" strokeLinecap="round" />
-            <line x1="157" y1="116" x2="161" y2="129" stroke="var(--foreground)" strokeWidth="2.5" strokeLinecap="round" />
-            
+            <line
+              x1="78"
+              y1="116"
+              x2="74"
+              y2="129"
+              stroke="var(--foreground)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <line
+              x1="157"
+              y1="116"
+              x2="161"
+              y2="129"
+              stroke="var(--foreground)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+
             {/* Decorative Plant Pot next to Sofa */}
-            <path d="M172 130 L170 120 H178 L176 130 Z" fill="var(--brand)" stroke="var(--foreground)" strokeWidth="1" />
-            <path d="M174 120 C171 115, 168 116, 168 116 C173 112, 175 116, 175 116 C178 110, 182 114, 182 114 Z" fill="var(--success)" />
+            <path
+              d="M172 130 L170 120 H178 L176 130 Z"
+              fill="var(--brand)"
+              stroke="var(--foreground)"
+              strokeWidth="1"
+            />
+            <path
+              d="M174 120 C171 115, 168 116, 168 116 C173 112, 175 116, 175 116 C178 110, 182 114, 182 114 Z"
+              fill="var(--success)"
+            />
           </svg>
         </motion.div>
 
@@ -127,7 +185,7 @@ function WelcomeScreen() {
         <Link to="/r/$slug/rating" params={{ slug }}>
           <Button
             size="lg"
-            className="w-full h-14 text-base font-semibold bg-gradient-brand text-white shadow-glow flex items-center justify-center gap-2 rounded-2xl hover:opacity-95 transition"
+            className="w-full h-14 text-base font-semibold bg-gradient-brand text-white shadow-soft flex items-center justify-center gap-2 rounded-2xl hover:opacity-95 transition"
           >
             Rate Your Experience
             <ArrowRight className="h-5 w-5" />
